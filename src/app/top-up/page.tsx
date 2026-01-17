@@ -7,14 +7,14 @@ import Footer from "@/components/sections/footer";
 import { Search, Gamepad2 } from "lucide-react";
 
 const games = [
-  { id: 1, name: "Mobile Legends", slug: "mobile-legends", image: "https://cdn.unipin.com/images/icon-games/300/mobile-legend.jpg", category: "MOBA" },
-  { id: 2, name: "Free Fire", slug: "free-fire", image: "https://cdn.unipin.com/images/icon-games/300/free-fire.jpg", category: "Battle Royale" },
-  { id: 3, name: "PUBG Mobile", slug: "pubg-mobile", image: "https://cdn.unipin.com/images/icon-games/300/pubg-mobile.jpg", category: "Battle Royale" },
-  { id: 4, name: "Genshin Impact", slug: "genshin-impact", image: "https://cdn.unipin.com/images/icon-games/300/genshin-impact.jpg", category: "RPG" },
-  { id: 5, name: "Valorant", slug: "valorant", image: "https://cdn.unipin.com/images/icon-games/300/valorant.jpg", category: "FPS" },
-  { id: 6, name: "Honkai: Star Rail", slug: "honkai-star-rail", image: "https://cdn.unipin.com/images/icon-games/300/honkai-star-rail.jpg", category: "RPG" },
-  { id: 7, name: "Call of Duty Mobile", slug: "cod-mobile", image: "https://cdn.unipin.com/images/icon-games/300/call-of-duty-mobile.jpg", category: "FPS" },
-  { id: 8, name: "League of Legends: Wild Rift", slug: "wild-rift", image: "https://cdn.unipin.com/images/icon-games/300/lol-wild-rift.jpg", category: "MOBA" },
+  { id: 1, name: "Mobile Legends", slug: "mobile-legends", image: "https://staticg.sportskeeda.com/editor/2024/05/3f3c5-17149295498490-1920.jpg", category: "MOBA" },
+  { id: 2, name: "Free Fire", slug: "free-fire", image: "https://staticg.sportskeeda.com/editor/2022/05/ca71b-16530721565498-1920.jpg", category: "Battle Royale" },
+  { id: 3, name: "PUBG Mobile", slug: "pubg-mobile", image: "https://staticg.sportskeeda.com/editor/2023/02/7e8c3-16755442401973-1920.jpg", category: "Battle Royale" },
+  { id: 4, name: "Genshin Impact", slug: "genshin-impact", image: "https://staticg.sportskeeda.com/editor/2023/12/f8e42-17020989595307-1920.jpg", category: "RPG" },
+  { id: 5, name: "Valorant", slug: "valorant", image: "https://staticg.sportskeeda.com/editor/2023/08/42d34-16920618877498-1920.jpg", category: "FPS" },
+  { id: 6, name: "Honkai: Star Rail", slug: "honkai-star-rail", image: "https://staticg.sportskeeda.com/editor/2023/04/c06d6-16825459102975-1920.jpg", category: "RPG" },
+  { id: 7, name: "Call of Duty Mobile", slug: "cod-mobile", image: "https://staticg.sportskeeda.com/editor/2023/03/c1a71-16788918107307-1920.jpg", category: "FPS" },
+  { id: 8, name: "League of Legends: Wild Rift", slug: "wild-rift", image: "https://staticg.sportskeeda.com/editor/2023/01/8fa8e-16731419048227-1920.jpg", category: "MOBA" },
 ];
 
 const topUpPackages = [

@@ -5,18 +5,18 @@ import Footer from "@/components/sections/footer";
 import Link from "next/link";
 
 const games = [
-  { id: 1, name: "Mobile Legends", slug: "mobile-legends", image: "https://cdn.unipin.com/images/icon-games/300/mobile-legend.jpg", category: "MOBA", description: "Top up Diamonds untuk hero dan skin favoritmu" },
-  { id: 2, name: "Free Fire", slug: "free-fire", image: "https://cdn.unipin.com/images/icon-games/300/free-fire.jpg", category: "Battle Royale", description: "Beli Diamonds untuk karakter dan bundle eksklusif" },
-  { id: 3, name: "PUBG Mobile", slug: "pubg-mobile", image: "https://cdn.unipin.com/images/icon-games/300/pubg-mobile.jpg", category: "Battle Royale", description: "UC untuk skins, Royale Pass, dan item lainnya" },
-  { id: 4, name: "Genshin Impact", slug: "genshin-impact", image: "https://cdn.unipin.com/images/icon-games/300/genshin-impact.jpg", category: "RPG", description: "Genesis Crystals untuk Primogems dan Wishes" },
-  { id: 5, name: "Valorant", slug: "valorant", image: "https://cdn.unipin.com/images/icon-games/300/valorant.jpg", category: "FPS", description: "VP untuk skins senjata dan Battle Pass" },
-  { id: 6, name: "Honkai: Star Rail", slug: "honkai-star-rail", image: "https://cdn.unipin.com/images/icon-games/300/honkai-star-rail.jpg", category: "RPG", description: "Oneiric Shard untuk Stellar Jade dan Passes" },
-  { id: 7, name: "Call of Duty Mobile", slug: "cod-mobile", image: "https://cdn.unipin.com/images/icon-games/300/call-of-duty-mobile.jpg", category: "FPS", description: "CP untuk Battle Pass dan item eksklusif" },
-  { id: 8, name: "League of Legends: Wild Rift", slug: "wild-rift", image: "https://cdn.unipin.com/images/icon-games/300/lol-wild-rift.jpg", category: "MOBA", description: "Wild Cores untuk champions dan skins" },
-  { id: 9, name: "Clash of Clans", slug: "clash-of-clans", image: "https://cdn.unipin.com/images/icon-games/300/clash-of-clans.jpg", category: "Strategy", description: "Gems untuk upgrade dan percepatan" },
-  { id: 10, name: "Roblox", slug: "roblox", image: "https://cdn.unipin.com/images/icon-games/300/roblox.jpg", category: "Sandbox", description: "Robux untuk games dan avatar items" },
-  { id: 11, name: "Arena of Valor", slug: "arena-of-valor", image: "https://cdn.unipin.com/images/icon-games/300/arena-of-valor.jpg", category: "MOBA", description: "Vouchers untuk heroes dan skins" },
-  { id: 12, name: "Point Blank", slug: "point-blank", image: "https://cdn.unipin.com/images/icon-games/300/point-blank.jpg", category: "FPS", description: "Cash untuk senjata dan item" },
+  { id: 1, name: "Mobile Legends", slug: "mobile-legends", image: "https://staticg.sportskeeda.com/editor/2024/05/3f3c5-17149295498490-1920.jpg", category: "MOBA", description: "Top up Diamonds untuk hero dan skin favoritmu" },
+  { id: 2, name: "Free Fire", slug: "free-fire", image: "https://staticg.sportskeeda.com/editor/2022/05/ca71b-16530721565498-1920.jpg", category: "Battle Royale", description: "Beli Diamonds untuk karakter dan bundle eksklusif" },
+  { id: 3, name: "PUBG Mobile", slug: "pubg-mobile", image: "https://staticg.sportskeeda.com/editor/2023/02/7e8c3-16755442401973-1920.jpg", category: "Battle Royale", description: "UC untuk skins, Royale Pass, dan item lainnya" },
+  { id: 4, name: "Genshin Impact", slug: "genshin-impact", image: "https://staticg.sportskeeda.com/editor/2023/12/f8e42-17020989595307-1920.jpg", category: "RPG", description: "Genesis Crystals untuk Primogems dan Wishes" },
+  { id: 5, name: "Valorant", slug: "valorant", image: "https://staticg.sportskeeda.com/editor/2023/08/42d34-16920618877498-1920.jpg", category: "FPS", description: "VP untuk skins senjata dan Battle Pass" },
+  { id: 6, name: "Honkai: Star Rail", slug: "honkai-star-rail", image: "https://staticg.sportskeeda.com/editor/2023/04/c06d6-16825459102975-1920.jpg", category: "RPG", description: "Oneiric Shard untuk Stellar Jade dan Passes" },
+  { id: 7, name: "Call of Duty Mobile", slug: "cod-mobile", image: "https://staticg.sportskeeda.com/editor/2023/03/c1a71-16788918107307-1920.jpg", category: "FPS", description: "CP untuk Battle Pass dan item eksklusif" },
+  { id: 8, name: "League of Legends: Wild Rift", slug: "wild-rift", image: "https://staticg.sportskeeda.com/editor/2023/01/8fa8e-16731419048227-1920.jpg", category: "MOBA", description: "Wild Cores untuk champions dan skins" },
+  { id: 9, name: "Clash of Clans", slug: "clash-of-clans", image: "https://staticg.sportskeeda.com/editor/2023/10/6cf13-16961527648367-1920.jpg", category: "Strategy", description: "Gems untuk upgrade dan percepatan" },
+  { id: 10, name: "Roblox", slug: "roblox", image: "https://staticg.sportskeeda.com/editor/2022/12/73f72-16703310629498-1920.jpg", category: "Sandbox", description: "Robux untuk games dan avatar items" },
+  { id: 11, name: "Arena of Valor", slug: "arena-of-valor", image: "https://staticg.sportskeeda.com/editor/2022/08/4ce58-16596849903387-1920.jpg", category: "MOBA", description: "Vouchers untuk heroes dan skins" },
+  { id: 12, name: "Zenless Zone Zero", slug: "zenless-zone-zero", image: "https://staticg.sportskeeda.com/editor/2024/07/a99c4-17199879458537-1920.jpg", category: "RPG", description: "Polychrome untuk Signals dan items" },
 ];
 
 const categories = ["All", "MOBA", "Battle Royale", "RPG", "FPS", "Strategy", "Sandbox"];
