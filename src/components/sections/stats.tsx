@@ -3,7 +3,7 @@ import React from 'react';
 const Stats = () => {
   const stats = [
     {
-      value: "10k+",
+      value: "1K+",
       label: "Successful Topups",
     },
     {
