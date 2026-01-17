@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Navbar from "@/components/sections/navbar";
 import Footer from "@/components/sections/footer";
-import { Search, Gamepad2 } from "lucide-react";
+import { Search, Gamepad2, Loader2 } from "lucide-react";
 
 const games = [
   { id: 1, name: "Mobile Legends", slug: "mobile-legends", image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/8d347745-0b12-4006-9c57-597081c2d425/ml-1768641361839.jpg?width=800&height=600&resize=contain", category: "MOBA", color: "from-blue-600 to-purple-600" },
@@ -36,6 +36,8 @@ export default function TopUpPage() {
   const [selectedPackage, setSelectedPackage] = useState<typeof topUpPackages[0] | null>(null);
   const [userId, setUserId] = useState("");
   const [serverId, setServerId] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const filteredGames = games.filter((game) =>
     game.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -47,6 +49,44 @@ export default function TopUpPage() {
       currency: "IDR",
       minimumFractionDigits: 0,
     }).format(price);
+  };
+
+  const handlePayment = async () => {
+    if (!selectedGame || !selectedPackage || !userId) {
+      setError("Mohon lengkapi User ID terlebih dahulu");
+      return;
+    }
+
+    setIsLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/xendit/create-invoice", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          amount: selectedPackage.price,
+          gameName: selectedGame.name,
+          packageName: `${selectedPackage.diamonds} Diamonds`,
+          userId,
+          serverId,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success && data.invoiceUrl) {
+        window.location.href = data.invoiceUrl;
+      } else {
+        setError(data.error || "Gagal membuat invoice. Silakan coba lagi.");
+      }
+    } catch {
+      setError("Terjadi kesalahan. Silakan coba lagi.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -79,32 +119,32 @@ export default function TopUpPage() {
                 />
               </div>
 
-<div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {filteredGames.map((game) => (
-                    <button
-                      key={game.id}
-                      onClick={() => setSelectedGame(game)}
-                      className="group overflow-hidden bg-white/[0.03] border border-white/5 rounded-2xl hover:border-purple-500/30 hover:bg-purple-500/5 transition-all duration-300 text-left"
-                    >
-                      <div className="relative w-full h-32 overflow-hidden">
-                        <Image
-                          src={game.image}
-                          alt={game.name}
-                          fill
-                          className="object-cover group-hover:scale-110 transition-transform duration-300"
-                          unoptimized
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                      </div>
-                      <div className="p-4">
-                        <h3 className="font-bold text-white group-hover:text-purple-300 transition-colors">
-                          {game.name}
-                        </h3>
-                        <p className="text-xs text-gray-500 mt-1">{game.category}</p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {filteredGames.map((game) => (
+                  <button
+                    key={game.id}
+                    onClick={() => setSelectedGame(game)}
+                    className="group overflow-hidden bg-white/[0.03] border border-white/5 rounded-2xl hover:border-purple-500/30 hover:bg-purple-500/5 transition-all duration-300 text-left"
+                  >
+                    <div className="relative w-full h-32 overflow-hidden">
+                      <Image
+                        src={game.image}
+                        alt={game.name}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-300"
+                        unoptimized
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                    </div>
+                    <div className="p-4">
+                      <h3 className="font-bold text-white group-hover:text-purple-300 transition-colors">
+                        {game.name}
+                      </h3>
+                      <p className="text-xs text-gray-500 mt-1">{game.category}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
             </>
           ) : (
             <div className="max-w-4xl mx-auto">
@@ -112,32 +152,33 @@ export default function TopUpPage() {
                 onClick={() => {
                   setSelectedGame(null);
                   setSelectedPackage(null);
+                  setError("");
                 }}
                 className="text-purple-400 hover:text-purple-300 mb-8 flex items-center gap-2 transition-colors"
               >
                 ← Kembali ke daftar game
               </button>
 
-<div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 mb-8">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="relative w-16 h-16 rounded-xl overflow-hidden">
-                      <Image
-                        src={selectedGame.image}
-                        alt={selectedGame.name}
-                        fill
-                        className="object-cover"
-                        unoptimized
-                      />
-                    </div>
-                    <div>
-                      <h2 className="text-2xl font-bold text-white">{selectedGame.name}</h2>
-                      <p className="text-gray-400">{selectedGame.category}</p>
-                    </div>
+              <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 mb-8">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="relative w-16 h-16 rounded-xl overflow-hidden">
+                    <Image
+                      src={selectedGame.image}
+                      alt={selectedGame.name}
+                      fill
+                      className="object-cover"
+                      unoptimized
+                    />
                   </div>
+                  <div>
+                    <h2 className="text-2xl font-bold text-white">{selectedGame.name}</h2>
+                    <p className="text-gray-400">{selectedGame.category}</p>
+                  </div>
+                </div>
 
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
                   <div>
-                    <label className="text-sm text-gray-400 mb-2 block">User ID</label>
+                    <label className="text-sm text-gray-400 mb-2 block">User ID *</label>
                     <input
                       type="text"
                       placeholder="Masukkan User ID"
@@ -207,8 +248,26 @@ export default function TopUpPage() {
                       </div>
                     </div>
                   </div>
-                  <button className="w-full py-4 bg-white text-black font-bold rounded-xl hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all">
-                    Bayar Sekarang
+
+                  {error && (
+                    <div className="mb-4 p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300 text-sm">
+                      {error}
+                    </div>
+                  )}
+
+                  <button
+                    onClick={handlePayment}
+                    disabled={isLoading}
+                    className="w-full py-4 bg-white text-black font-bold rounded-xl hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  >
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        Memproses...
+                      </>
+                    ) : (
+                      "Bayar Sekarang"
+                    )}
                   </button>
                 </div>
               )}
