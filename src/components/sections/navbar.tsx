@@ -2,20 +2,44 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { Menu, X, User, LogOut } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("HOME");
   const [scrolled, setScrolled] = useState(false);
+  const [user, setUser] = useState<SupabaseUser | null>(null);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const supabase = createClient();
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      setUser(user);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      subscription.unsubscribe();
+    };
+  }, [supabase.auth]);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    setShowDropdown(false);
+    window.location.href = "/";
+  };
 
   const navItems = [
     { label: "HOME", href: "/" },
@@ -70,14 +94,42 @@ const Navbar = () => {
               ))}
             </div>
 
-            <div className="relative">
-              <a
-                className="h-[42px] min-w-[110px] px-6 rounded-full flex items-center justify-center text-sm font-semibold text-white bg-[#0f0f12] cursor-pointer transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.99] shadow-lg shadow-black/20"
-                href="/auth/login"
-              >
-                Sign In
-              </a>
-            </div>
+            {user ? (
+              <div className="relative">
+                <button
+                  onClick={() => setShowDropdown(!showDropdown)}
+                  className="h-[42px] min-w-[42px] px-3 rounded-full flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[#0f0f12] cursor-pointer transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.99] shadow-lg shadow-black/20"
+                >
+                  <User size={18} />
+                  <span className="max-w-[120px] truncate hidden lg:block">
+                    {user.email?.split("@")[0]}
+                  </span>
+                </button>
+                {showDropdown && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50">
+                    <div className="px-4 py-2 border-b border-gray-100">
+                      <p className="text-sm font-medium text-gray-900 truncate">{user.email}</p>
+                    </div>
+                    <button
+                      onClick={handleSignOut}
+                      className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 transition-colors"
+                    >
+                      <LogOut size={16} />
+                      Keluar
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="relative">
+                <Link
+                  className="h-[42px] min-w-[110px] px-6 rounded-full flex items-center justify-center text-sm font-semibold text-white bg-[#0f0f12] cursor-pointer transition-all duration-200 hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.99] shadow-lg shadow-black/20"
+                  href="/auth/login"
+                >
+                  Sign In
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Mobile Navigation Bar */}
@@ -134,13 +186,26 @@ const Navbar = () => {
           </a>
         ))}
         <div className="w-16 h-px bg-[#0f0f12]/10 my-2"></div>
-        <a
-          className="px-8 py-3 rounded-full bg-[#0f0f12] text-white font-bold shadow-lg active:scale-95 transition-transform"
-          href="/auth/login"
-          onClick={() => setIsOpen(false)}
-        >
-          Sign In
-        </a>
+        {user ? (
+          <>
+            <p className="text-sm text-gray-500">{user.email}</p>
+            <button
+              onClick={handleSignOut}
+              className="px-8 py-3 rounded-full bg-red-600 text-white font-bold shadow-lg active:scale-95 transition-transform flex items-center gap-2"
+            >
+              <LogOut size={18} />
+              Keluar
+            </button>
+          </>
+        ) : (
+          <Link
+            className="px-8 py-3 rounded-full bg-[#0f0f12] text-white font-bold shadow-lg active:scale-95 transition-transform"
+            href="/auth/login"
+            onClick={() => setIsOpen(false)}
+          >
+            Sign In
+          </Link>
+        )}
       </div>
     </>
   );
