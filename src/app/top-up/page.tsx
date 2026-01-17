@@ -7,14 +7,14 @@ import Footer from "@/components/sections/footer";
 import { Search, Gamepad2 } from "lucide-react";
 
 const games = [
-  { id: 1, name: "Mobile Legends", slug: "mobile-legends", image: "https://play-lh.googleusercontent.com/Iut-M5VavibzfSd9QTrrWxbqNArkrHZs9aFDfPvr9vKscK24BdOSETGwXTPWFjhXrQ=w480-h960-rw", category: "MOBA" },
-  { id: 2, name: "Free Fire", slug: "free-fire", image: "https://play-lh.googleusercontent.com/wwCsLW_Db9V7Z9A2WKRNP8mdEbvoyzWFD_MHpnL1X_-WmsLPRFnEZT2Lf7v0kzaKXBOh=w480-h960-rw", category: "Battle Royale" },
-  { id: 3, name: "PUBG Mobile", slug: "pubg-mobile", image: "https://play-lh.googleusercontent.com/JRd05pyBH41qjgsJuWduRJpDeZG0Hnb0yjf2nWqO7VaGKL10-G5UIygxED-WNOc3pg=w480-h960-rw", category: "Battle Royale" },
-  { id: 4, name: "Genshin Impact", slug: "genshin-impact", image: "https://play-lh.googleusercontent.com/QHif4Z2iULp16x4sXrlyPfvne0n_t9tbG8-T3k_Om-SBdh3Ze2Gavy0G8Fc7Ntnlhg=w480-h960-rw", category: "RPG" },
-  { id: 5, name: "Valorant", slug: "valorant", image: "https://play-lh.googleusercontent.com/BcpL9AHj2PgCiMHKxBPpgUyEOHF8f9KqcCVPPTq5t2FbIvXJm88NqkNnxJ8z4EtepBE=w480-h960-rw", category: "FPS" },
-  { id: 6, name: "Honkai: Star Rail", slug: "honkai-star-rail", image: "https://play-lh.googleusercontent.com/yw1xrp7k8pyxGWELDuXZUJLVVhAE0tqxyYnMKjMd6KxzYM5TDYJ6JRqrJl8xF6yPn6s=w480-h960-rw", category: "RPG" },
-  { id: 7, name: "Call of Duty Mobile", slug: "cod-mobile", image: "https://play-lh.googleusercontent.com/8Fg-VoWnq0Lx4LSRULYZbKSbMulFvPz5wt1QJvpcKwTmBLf_3RjhLmXLbJLrP6gg0A=w480-h960-rw", category: "FPS" },
-  { id: 8, name: "League of Legends: Wild Rift", slug: "wild-rift", image: "https://play-lh.googleusercontent.com/T9EdF1FyPg-gQZAYEO05yJPYHlZYYCIwTK54tKvvJg09KUq3M_-_Tj3h1v5nJcqvgg=w480-h960-rw", category: "MOBA" },
+  { id: 1, name: "Mobile Legends", slug: "mobile-legends", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=300&fit=crop", category: "MOBA", color: "from-blue-600 to-purple-600" },
+  { id: 2, name: "Free Fire", slug: "free-fire", image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&h=300&fit=crop", category: "Battle Royale", color: "from-orange-600 to-red-600" },
+  { id: 3, name: "PUBG Mobile", slug: "pubg-mobile", image: "https://images.unsplash.com/photo-1493711662062-fa541f7f3d24?w=400&h=300&fit=crop", category: "Battle Royale", color: "from-yellow-600 to-orange-600" },
+  { id: 4, name: "Genshin Impact", slug: "genshin-impact", image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&h=300&fit=crop", category: "RPG", color: "from-cyan-600 to-blue-600" },
+  { id: 5, name: "Valorant", slug: "valorant", image: "https://images.unsplash.com/photo-1552820728-8b83bb6b2b0e?w=400&h=300&fit=crop", category: "FPS", color: "from-red-600 to-pink-600" },
+  { id: 6, name: "Honkai: Star Rail", slug: "honkai-star-rail", image: "https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=400&h=300&fit=crop", category: "RPG", color: "from-purple-600 to-pink-600" },
+  { id: 7, name: "Call of Duty Mobile", slug: "cod-mobile", image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&h=300&fit=crop", category: "FPS", color: "from-green-600 to-teal-600" },
+  { id: 8, name: "League of Legends: Wild Rift", slug: "wild-rift", image: "https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?w=400&h=300&fit=crop", category: "MOBA", color: "from-indigo-600 to-purple-600" },
 ];
 
 const topUpPackages = [
