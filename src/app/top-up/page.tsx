@@ -1,19 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Navbar from "@/components/sections/navbar";
 import Footer from "@/components/sections/footer";
 import { Search, Gamepad2 } from "lucide-react";
 
 const games = [
-  { id: 1, name: "Mobile Legends", slug: "mobile-legends", icon: "🎮", category: "MOBA" },
-  { id: 2, name: "Free Fire", slug: "free-fire", icon: "🔥", category: "Battle Royale" },
-  { id: 3, name: "PUBG Mobile", slug: "pubg-mobile", icon: "🎯", category: "Battle Royale" },
-  { id: 4, name: "Genshin Impact", slug: "genshin-impact", icon: "⚔️", category: "RPG" },
-  { id: 5, name: "Valorant", slug: "valorant", icon: "🎪", category: "FPS" },
-  { id: 6, name: "Honkai: Star Rail", slug: "honkai-star-rail", icon: "🌟", category: "RPG" },
-  { id: 7, name: "Call of Duty Mobile", slug: "cod-mobile", icon: "🔫", category: "FPS" },
-  { id: 8, name: "League of Legends: Wild Rift", slug: "wild-rift", icon: "⚡", category: "MOBA" },
+  { id: 1, name: "Mobile Legends", slug: "mobile-legends", image: "https://play-lh.googleusercontent.com/ha1vofHtP-9xL6SyLaKxqJ_tYz5FMHvniJcXjlwQaaMUQeMU3LD1J3zyWNLfPYqWZQ", category: "MOBA" },
+  { id: 2, name: "Free Fire", slug: "free-fire", image: "https://play-lh.googleusercontent.com/AWOxjD8-fiFq2gw9T9r1_CaYnLPg0qy_HDfIpF2K-wkxBKFZnHY6gYBHD8J_V6dP5Q", category: "Battle Royale" },
+  { id: 3, name: "PUBG Mobile", slug: "pubg-mobile", image: "https://play-lh.googleusercontent.com/JRd05pyBH41qjgsJuWduRJpDeZG0Hnb0yjf2nWqO7VaGKL10-G5UIygxED-WNOc3pg", category: "Battle Royale" },
+  { id: 4, name: "Genshin Impact", slug: "genshin-impact", image: "https://play-lh.googleusercontent.com/1DeTVr4GXVB-gNIhqFAfTfZlzogikfOlhvQ2mIlrRJ9_6y0c9DJRrcBqLPXdPZJmYA", category: "RPG" },
+  { id: 5, name: "Valorant", slug: "valorant", image: "https://upload.wikimedia.org/wikipedia/en/b/ba/Valorant_cover.jpg", category: "FPS" },
+  { id: 6, name: "Honkai: Star Rail", slug: "honkai-star-rail", image: "https://play-lh.googleusercontent.com/KnXPeI5zXg5p9qj-AI3Lkz7jgECoLZKqt8jSqKj7nPxULq6sL7P4K4gC4mC7r6O3", category: "RPG" },
+  { id: 7, name: "Call of Duty Mobile", slug: "cod-mobile", image: "https://play-lh.googleusercontent.com/a0_5J0zCQx8lD6pqcJPUMa1_zxM8L_G1bVJXmqjhC8FUJKjqTJcCcDa6mZsKb0lnFg", category: "FPS" },
+  { id: 8, name: "League of Legends: Wild Rift", slug: "wild-rift", image: "https://play-lh.googleusercontent.com/kNcZdJQX8jB6RDOj0WB9q5zFPOxkC1T3FUQ3BaQjY2CdI2UKt5_OEqvr8eH0LMU8Ug", category: "MOBA" },
 ];
 
 const topUpPackages = [
@@ -78,21 +79,32 @@ export default function TopUpPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {filteredGames.map((game) => (
-                  <button
-                    key={game.id}
-                    onClick={() => setSelectedGame(game)}
-                    className="group p-6 bg-white/[0.03] border border-white/5 rounded-2xl hover:border-purple-500/30 hover:bg-purple-500/5 transition-all duration-300 text-left"
-                  >
-                    <div className="text-4xl mb-3">{game.icon}</div>
-                    <h3 className="font-bold text-white group-hover:text-purple-300 transition-colors">
-                      {game.name}
-                    </h3>
-                    <p className="text-xs text-gray-500 mt-1">{game.category}</p>
-                  </button>
-                ))}
-              </div>
+<div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {filteredGames.map((game) => (
+                    <button
+                      key={game.id}
+                      onClick={() => setSelectedGame(game)}
+                      className="group overflow-hidden bg-white/[0.03] border border-white/5 rounded-2xl hover:border-purple-500/30 hover:bg-purple-500/5 transition-all duration-300 text-left"
+                    >
+                      <div className="relative w-full h-32 overflow-hidden">
+                        <Image
+                          src={game.image}
+                          alt={game.name}
+                          fill
+                          className="object-cover group-hover:scale-110 transition-transform duration-300"
+                          unoptimized
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                      </div>
+                      <div className="p-4">
+                        <h3 className="font-bold text-white group-hover:text-purple-300 transition-colors">
+                          {game.name}
+                        </h3>
+                        <p className="text-xs text-gray-500 mt-1">{game.category}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
             </>
           ) : (
             <div className="max-w-4xl mx-auto">
@@ -106,14 +118,22 @@ export default function TopUpPage() {
                 ← Kembali ke daftar game
               </button>
 
-              <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 mb-8">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="text-5xl">{selectedGame.icon}</div>
-                  <div>
-                    <h2 className="text-2xl font-bold text-white">{selectedGame.name}</h2>
-                    <p className="text-gray-400">{selectedGame.category}</p>
+<div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 mb-8">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="relative w-16 h-16 rounded-xl overflow-hidden">
+                      <Image
+                        src={selectedGame.image}
+                        alt={selectedGame.name}
+                        fill
+                        className="object-cover"
+                        unoptimized
+                      />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-white">{selectedGame.name}</h2>
+                      <p className="text-gray-400">{selectedGame.category}</p>
+                    </div>
                   </div>
-                </div>
 
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
                   <div>
