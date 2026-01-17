@@ -2,84 +2,84 @@ import React from 'react';
 
 const testimonials = [
   {
-    name: "x*****",
-    avatar: "🐲",
+    name: "Andi R.",
+    avatar: "🎮",
     verified: true,
     rating: 5,
     time: "2h ago",
-    content: "Best script hub I've ever used. The auto-farm for Blox Fruits is insane! Cloud config is a lifesaver."
+    content: "Top up Mobile Legends di JackHub super cepat! Diamonds langsung masuk dalam hitungan detik. Recommended banget!"
   },
   {
-    name: "N*****",
+    name: "Budi S.",
     avatar: "😎",
     verified: true,
     rating: 5,
     time: "1d ago",
-    content: "Worth every penny for the premium key. Support is super fast too. The new Galaxy GUI is fire 🔥"
+    content: "Harga paling murah dibanding kompetitor. Udah berkali-kali top up Free Fire di sini, gak pernah kecewa!"
   },
   {
-    name: "S*****",
-    avatar: "👻",
+    name: "Citra W.",
+    avatar: "💎",
     verified: true,
     rating: 5,
     time: "3d ago",
-    content: "I was skeptical at first, but the Fish-It bot is actually undetectable. 10/10 recommended."
+    content: "Proses pembayarannya gampang banget, bisa pakai QRIS, OVO, GoPay. Diamond Genshin Impact langsung masuk!"
   },
   {
-    name: "R*****",
-    avatar: "👨‍💻",
+    name: "Dimas P.",
+    avatar: "🔥",
     verified: false,
     rating: 4,
     time: "1w ago",
-    content: "Great clean UI. Would love to see more Pet Sim 99 scripts soon. Keep up the good work!"
+    content: "UI-nya keren dan gampang dipake. Semoga nanti ada lebih banyak promo ya! Keep it up JackHub!"
   },
   {
-    name: "S*****",
+    name: "Eka F.",
     avatar: "⚡",
     verified: true,
     rating: 5,
     time: "1w ago",
-    content: "Used this for my speedrun video (on alt lol). Works perfectly no lag."
+    content: "Customer service-nya responsif banget. Ada kendala langsung dibantu sampai selesai. Top markotop!"
   },
   {
-    name: "G*****",
-    avatar: "👤",
+    name: "Fajar H.",
+    avatar: "🎯",
     verified: false,
     rating: 5,
     time: "2w ago",
-    content: "Simple, easy to use, and FREE key system is fair. Good job devs 👍"
+    content: "Pertama kali top up PUBG Mobile di sini, langsung jadi langganan. Harga bersaing, proses cepat!"
   },
   {
-    name: "K*****",
+    name: "Gita M.",
     avatar: "👑",
     verified: true,
     rating: 5,
     time: "1d ago",
-    content: "Finally a script that doesn't crash my game every 5 minutes. Stable and clean."
+    content: "Suka banget sama JackHub! Pilihan game lengkap, bayarnya gampang, diamond langsung masuk. 10/10!"
   },
   {
-    name: "J*****",
-    avatar: "🎮",
+    name: "Hendra K.",
+    avatar: "🚀",
     verified: true,
     rating: 5,
     time: "2d ago",
-    content: "The Discord RPC feature is such a nice touch. My friends are asking what cheat I use lol."
+    content: "Top up Valorant VP di JackHub paling praktis. Gak perlu ribet, tinggal masukin ID langsung jadi!"
   },
   {
-    name: "M*****",
-    avatar: "🚀",
+    name: "Indra Y.",
+    avatar: "💯",
     verified: false,
     rating: 5,
     time: "3d ago",
-    content: "Fastest key system ever. No sketchy ads, just straightforward. Love it."
+    content: "Website-nya ringan, gak lemot. Transaksi aman dan terpercaya. Bakal rekomendasiin ke temen-temen!"
   },
   {
-    name: "A*****",
-    avatar: "🔒",
+    name: "Joko W.",
+    avatar: "🏆",
     verified: true,
     rating: 5,
     time: "1mo ago",
-    content: "Safe to use on main? I've been using it for a month with no ban. Legit."
+    content: "Udah setahun lebih jadi pelanggan JackHub. Gak pernah ada masalah, selalu lancar jaya!"
   }
 ];
 
