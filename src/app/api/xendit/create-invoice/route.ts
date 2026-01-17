@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Xendit } from "xendit-node";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 const xenditClient = new Xendit({
   secretKey: process.env.XENDIT_SECRET_KEY || "",
@@ -8,7 +9,7 @@ const xenditClient = new Xendit({
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { amount, gameName, packageName, userId, serverId, email } = body;
+    const { amount, gameName, packageName, userId, serverId, email, gameId, packageId, authUserId } = body;
 
     if (!amount || !gameName || !userId) {
       return NextResponse.json(
@@ -41,8 +42,23 @@ export async function POST(request: NextRequest) {
           package_name: packageName,
           user_id: userId,
           server_id: serverId || "",
+          game_id: gameId || "",
+          package_id: packageId || "",
         },
       },
+    });
+
+    const supabase = createAdminClient();
+    await supabase.from("transactions").insert({
+      user_id: authUserId || null,
+      external_id: externalId,
+      invoice_id: invoice.id,
+      game_id: gameId || null,
+      package_id: packageId || null,
+      game_user_id: userId,
+      server_id: serverId || null,
+      amount: amount,
+      status: "PENDING",
     });
 
     return NextResponse.json({

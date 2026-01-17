@@ -78,7 +78,7 @@ export default function FeaturesSection() {
             Why Choose <span className="text-[#a855f7] text-glow">JackHub</span> ?
           </h2>
           <p className="text-[#9ca3af] text-lg">
-            Packed with features you won't find anywhere else.
+            Packed with features you won&apos;t find anywhere else.
           </p>
         </div>
 

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X, User, LogOut } from "lucide-react";
+import { X, User, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
 
@@ -45,8 +45,8 @@ const Navbar = () => {
     { label: "HOME", href: "/" },
     { label: "TOP UP", href: "/top-up" },
     { label: "GAMES", href: "/games" },
+    { label: "RIWAYAT", href: "/history" },
     { label: "PROMO", href: "/promo" },
-    { label: "DISCORD", href: "https://discord.gg/d2cGPUk5" },
   ];
 
   return (
@@ -56,20 +56,20 @@ const Navbar = () => {
           scrolled ? "translate-y-2" : "translate-y-0"
         }`}
       >
-        <div className="w-fit">
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex h-[64px] bg-white/95 backdrop-blur-xl rounded-full items-center px-2 shadow-[0_18px_28px_rgba(0,0,0,0.25),0_7px_12px_rgba(0,0,0,0.14)] border-[5px] border-[#0f0f12] gap-1">
-            <a className="flex-shrink-0 ml-1" href="/">
-              <div className="w-[46px] h-[46px] rounded-full bg-[#0f0f12] flex items-center justify-center shadow-[0_10px_18px_rgba(0,0,0,0.25),0_3px_6px_rgba(0,0,0,0.16)] border-[5px] border-[#0f0f12] overflow-hidden">
-                <Image
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/8d347745-0b12-4006-9c57-597081c2d425-jackhub-dev/assets/icons/GHubLogo-1.png"
-                  alt="JackHub Logo"
-                  width={46}
-                  height={46}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </a>
+          <div className="w-fit">
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex h-[64px] bg-white/95 backdrop-blur-xl rounded-full items-center px-2 shadow-[0_18px_28px_rgba(0,0,0,0.25),0_7px_12px_rgba(0,0,0,0.14)] border-[5px] border-[#0f0f12] gap-1">
+              <Link className="flex-shrink-0 ml-1" href="/">
+                <div className="w-[46px] h-[46px] rounded-full bg-[#0f0f12] flex items-center justify-center shadow-[0_10px_18px_rgba(0,0,0,0.25),0_3px_6px_rgba(0,0,0,0.16)] border-[5px] border-[#0f0f12] overflow-hidden">
+                  <Image
+                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/8d347745-0b12-4006-9c57-597081c2d425-jackhub-dev/assets/icons/GHubLogo-1.png"
+                    alt="JackHub Logo"
+                    width={46}
+                    height={46}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </Link>
 
             <div className="flex items-center gap-1 px-1">
               {navItems.map((item) => (
@@ -133,18 +133,18 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Navigation Bar */}
-          <div className="md:hidden flex items-center justify-between w-[calc(100vw-48px)] max-w-md">
-            <a className="flex-shrink-0" href="/">
-              <div className="w-12 h-12 rounded-full bg-[#0f0f12] flex items-center justify-center shadow-lg border-4 border-[#0f0f12] overflow-hidden">
-                <Image
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/8d347745-0b12-4006-9c57-597081c2d425-jackhub-dev/assets/icons/GHubLogo-1.png"
-                  alt="JackHub"
-                  width={48}
-                  height={48}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </a>
+            <div className="md:hidden flex items-center justify-between w-[calc(100vw-48px)] max-w-md">
+              <Link className="flex-shrink-0" href="/">
+                <div className="w-12 h-12 rounded-full bg-[#0f0f12] flex items-center justify-center shadow-lg border-4 border-[#0f0f12] overflow-hidden">
+                  <Image
+                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/8d347745-0b12-4006-9c57-597081c2d425-jackhub-dev/assets/icons/GHubLogo-1.png"
+                    alt="JackHub"
+                    width={48}
+                    height={48}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="z-50 relative w-12 h-12 flex items-center justify-center bg-white border-4 border-[#0f0f12] rounded-full shadow-lg active:scale-95 transition-all"

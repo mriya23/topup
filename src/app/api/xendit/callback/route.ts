@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import crypto from "crypto";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(request: NextRequest) {
   try {
@@ -39,15 +39,40 @@ export async function POST(request: NextRequest) {
       metadata,
     });
 
+    const supabase = createAdminClient();
+
     if (status === "PAID") {
+      await supabase
+        .from("transactions")
+        .update({
+          status: "PAID",
+          payment_method: payment_method || null,
+          payment_channel: payment_channel || null,
+          paid_at: paid_at || new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        })
+        .eq("external_id", external_id);
+
       console.log(`Payment successful for ${external_id}`);
-      console.log(`Game: ${metadata?.game_name}`);
-      console.log(`Package: ${metadata?.package_name}`);
-      console.log(`User ID: ${metadata?.user_id}`);
-      console.log(`Server ID: ${metadata?.server_id}`);
     } else if (status === "EXPIRED") {
+      await supabase
+        .from("transactions")
+        .update({
+          status: "EXPIRED",
+          updated_at: new Date().toISOString(),
+        })
+        .eq("external_id", external_id);
+
       console.log(`Payment expired for ${external_id}`);
     } else if (status === "FAILED") {
+      await supabase
+        .from("transactions")
+        .update({
+          status: "FAILED",
+          updated_at: new Date().toISOString(),
+        })
+        .eq("external_id", external_id);
+
       console.log(`Payment failed for ${external_id}`);
     }
 

@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Navbar from "@/components/sections/navbar";
 import Footer from "@/components/sections/footer";
-import { CheckCircle2, XCircle, ArrowLeft, Home } from "lucide-react";
+import { CheckCircle2, XCircle, ArrowLeft, Home, History } from "lucide-react";
 
 function PaymentStatusContent() {
   const searchParams = useSearchParams();
@@ -47,13 +47,20 @@ function PaymentStatusContent() {
       {externalId && (
         <div className="bg-white/5 border border-white/10 rounded-xl p-4 mb-8">
           <p className="text-sm text-gray-500 mb-1">Order ID</p>
-          <p className="text-white font-mono">{externalId}</p>
+          <p className="text-white font-mono text-sm">{externalId}</p>
         </div>
       )}
 
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
         <Link
-          href="/top-up"
+          href="/history"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-purple-500/20 border border-purple-500/50 text-purple-300 font-semibold rounded-xl hover:bg-purple-500/30 transition-colors"
+        >
+          <History className="w-4 h-4" />
+          Lihat Riwayat
+        </Link>
+        <Link
+          href="/games"
           className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/5 border border-white/10 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -64,7 +71,7 @@ function PaymentStatusContent() {
           className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-bold rounded-xl hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all"
         >
           <Home className="w-4 h-4" />
-          Kembali ke Beranda
+          Beranda
         </Link>
       </div>
     </div>

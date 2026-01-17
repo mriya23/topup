@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 /**
@@ -39,7 +40,7 @@ const HeroSection = () => {
         {/* Call to Action Buttons */}
         <div className="flex flex-col md:flex-row gap-4 w-full md:w-auto z-10 transition-all">
           {/* Primary CTA: Top Up Now */}
-          <a
+          <Link
             href="/top-up"
             className="group relative px-8 py-4 bg-white text-black font-bold rounded-xl text-lg shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_40px_rgba(255,255,255,0.5)] transition-all transform hover:-translate-y-1 overflow-hidden"
           >
@@ -56,15 +57,15 @@ const HeroSection = () => {
               Top Up Now
               <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
             </span>
-          </a>
+          </Link>
 
           {/* Secondary CTA: View Games */}
-          <a
+          <Link
             href="/games"
             className="px-8 py-4 bg-white/5 border border-white/10 text-white font-bold rounded-xl text-lg hover:bg-white/10 hover:border-[#a855f7]/50 transition-all backdrop-blur-md transform hover:-translate-y-1 flex items-center justify-center"
           >
             View Games
-          </a>
+          </Link>
         </div>
       </div>
 
